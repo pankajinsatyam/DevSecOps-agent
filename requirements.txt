@@ -1,4 +1,7 @@
 langgraph
 langchain-openai
 langchain-mcp-adapters
-requests
+requests>=2.32.4
+# requests pulls in urllib3. Versions below 2.7.0 have decompression-bomb
+# ("data amplification") bugs flagged by Snyk, so force a fixed version.
+urllib3>=2.7.0
